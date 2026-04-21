@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16
+    container_name: grid07-postgres
+    environment:
+      POSTGRES_DB: grid07db
+      POSTGRES_USER: grid07
+      POSTGRES_PASSWORD: grid07
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    container_name: grid07-redis
+    ports:
+      - "6379:6379"
+volumes:
+  postgres_data:

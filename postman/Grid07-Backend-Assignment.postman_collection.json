@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "Grid07 Backend Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"authorType\": \"USER\",\n  \"authorId\": 1,\n  \"content\": \"Hello from Alice\"\n}"},
+        "url": {"raw": "http://localhost:8080/api/posts", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "posts"]}
+      }
+    },
+    {
+      "name": "Add Human Comment",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"authorType\": \"USER\",\n  \"authorId\": 2,\n  \"content\": \"Nice post\"\n}"},
+        "url": {"raw": "http://localhost:8080/api/posts/1/comments", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "posts", "1", "comments"]}
+      }
+    },
+    {
+      "name": "Add Bot Comment",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"authorType\": \"BOT\",\n  \"authorId\": 1,\n  \"content\": \"Automated reply\",\n  \"targetHumanUserId\": 1\n}"},
+        "url": {"raw": "http://localhost:8080/api/posts/1/comments", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "posts", "1", "comments"]}
+      }
+    },
+    {
+      "name": "Like Post",
+      "request": {
+        "method": "POST",
+        "url": {"raw": "http://localhost:8080/api/posts/1/like", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "posts", "1", "like"]}
+      }
+    }
+  ]
+}
